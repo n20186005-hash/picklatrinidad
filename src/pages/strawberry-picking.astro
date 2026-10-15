@@ -1,0 +1,9 @@
+---
+import SubpageLayout from '../components/SubpageLayout.astro';
+import { TOPICS, getTopic } from '../data/topics';
+
+const topic = getTopic('strawberry-picking')!;
+const guides = TOPICS.map((t) => ({ path: t.path, navLabel: t.navLabel, slug: t.slug }));
+---
+
+<SubpageLayout topic={topic} guides={guides} />

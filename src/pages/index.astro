@@ -16,27 +16,28 @@ const place = {
   latitude: 16.4580848,
   longitude: 120.5877882,
   rating: 4.3,
-  ratingCount: 4100,
+  ratingCount: 4105,
   opens: '06:00',
   closes: '18:00'
 };
 
 // Review data is shown on the page only (with source attribution) and is deliberately kept out of JSON-LD.
-const reviewSyncStamp = '2026 年 9 月';
-const reviewSourceNote = '同步自 Google 地图用户评价，同步时间 2026 年 9 月；版权归原作者与 Google 地图所有';
+const reviewSyncStamp = 'October 2026';
+const reviewSourceNote = 'Synced from Google Maps user reviews, October 2026; copyright belongs to the original authors and Google Maps.';
 const govtTourismUrl = 'https://www.tourism.gov.ph/';
 const nearbyLandmark1 = 'Baguio City';
 const nearbyLandmark2 = 'Benguet State University';
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const socialImageUrl = Astro.site ? new URL('/images/la-trinidad-strawberry-farm-01.webp', Astro.site).toString() : undefined;
-const pageTitle = 'La Trinidad Strawberry Farm — Hours, Entrance Fee & Picking';
+const pageTitle = 'La Trinidad Strawberry Farm (Baguio) | Fees & Picking';
+const pageDescription = 'Plan your visit to La Trinidad Strawberry Farm near Baguio. Find entrance fee details, opening hours, strawberry-picking prices, directions and the best season.';
 const mapsUrl = 'https://maps.app.goo.gl/Kof8tjQ4s5DdZfnL7';
 
 const faqs = [
   {
     question: 'When is the best time to pick strawberries?',
-    answer: 'Cool, dry-season mornings are the easiest time to visit. February to April is often a strong picking window, but harvest volume depends on weather, field rotation and the day’s crop. Arrive early and ask growers what is available before paying for a picking basket.'
+    answer: 'The Department of Tourism’s Benguet materials describe October to May as the main picking period, with the strongest supply and fruit quality typically from November to February, and March the Strawberry Festival month. February to April is often a reliable window, but harvest volume depends on weather, field rotation and the day’s crop. Arrive early and ask growers what is available before paying for a picking basket.'
   },
   {
     question: 'Is there an entrance fee?',
@@ -48,7 +49,7 @@ const faqs = [
   },
   {
     question: 'What are the Strawberry Farm opening hours?',
-    answer: 'Public listings commonly show the Strawberry Farm area opening daily from 6:00 AM to 6:00 PM. Individual stalls, cafés and picking plots keep their own hours, so the busiest, best-stocked window is usually early morning to late afternoon. Confirm peak-season hours locally before a very early or late visit.'
+    answer: 'The Google Maps listing commonly shows the Strawberry Farm area opening daily from 6:00 AM to 6:00 PM, while the Baguio VISITA visitor listing gives 08:00–18:00 for the same attraction. Both are third-party listings, not an operator schedule, and individual stalls, cafés and picking plots keep their own hours. The busiest, best-stocked window is usually early morning to late afternoon; confirm peak-season hours locally before a very early or late visit.'
   },
   {
     question: 'Where is the Strawberry Farm located?',
@@ -144,7 +145,7 @@ const saveableStops = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#fffaf0" />
-    <meta name="description" content="La Trinidad Strawberry Farm: opening hours, entrance fees, strawberry picking rates, parking and how to get there from Baguio. Plan your Benguet farm morning." />
+    <meta name="description" content={pageDescription} />
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Strawberry Farm La Trinidad" />
@@ -200,6 +201,11 @@ const saveableStops = [
           <a href="#gallery" class="rounded-full px-3 py-2 hover:bg-leaf-100">Photos</a>
           <a href="#faq" class="rounded-full px-3 py-2 hover:bg-leaf-100">FAQ</a>
         </nav>
+        <nav aria-label="Detailed guides" class="flex flex-wrap items-center gap-1 text-sm font-semibold text-soil-700">
+          <a href="/entrance-fee/" class="rounded-full border border-soil-700/15 bg-white/60 px-3 py-2 hover:bg-leaf-100">Entrance fee →</a>
+          <a href="/opening-hours/" class="rounded-full border border-soil-700/15 bg-white/60 px-3 py-2 hover:bg-leaf-100">Opening hours →</a>
+          <a href="/strawberry-picking/" class="rounded-full border border-soil-700/15 bg-white/60 px-3 py-2 hover:bg-leaf-100">Strawberry picking →</a>
+        </nav>
         <button type="button" data-itinerary-open class="flex items-center gap-2 rounded-full border border-leaf-700/20 bg-leaf-700 px-4 py-2.5 text-sm font-bold text-cream shadow-sm hover:bg-leaf-600" aria-controls="itinerary-panel">
           <span aria-hidden="true">✓</span>
           Day list <span data-itinerary-count class="rounded-full bg-cream/15 px-2 py-0.5 text-xs">0</span>
@@ -216,10 +222,13 @@ const saveableStops = [
               <span class="berry-dot scale-75" aria-hidden="true"></span>
               La Trinidad Strawberry Farm · Benguet · Philippines
             </div>
+            <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-berry-200/40 bg-berry-200/10 px-4 py-2 text-xs font-bold tracking-wide text-cream">
+              Independent visitor guide — not the official Strawberry Farm website
+            </p>
             <p class="mb-3 text-xs font-black uppercase tracking-[0.28em] text-berry-200">La Trinidad, Benguet · Philippines</p>
             <h1 class="max-w-2xl font-display text-5xl font-bold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
               La Trinidad Strawberry Farm
-              <span class="mt-3 block text-3xl text-berry-200 sm:text-4xl lg:text-5xl">Visitor guide, hours &amp; strawberry picking</span>
+              <span class="mt-3 block text-3xl text-berry-200 sm:text-4xl lg:text-5xl">Entrance fees, opening hours &amp; picking guide</span>
             </h1>
             <p class="mt-7 max-w-xl text-lg leading-8 text-cream/80">
               Strawberry rows, cool Cordillera air, warm taho and a market full of red. Also known on Google Maps as the <strong class="font-bold text-cream">Strawberry Farm - Home of Giant Strawberry Cake</strong>, this independent field guide helps you make a simple La Trinidad farm morning feel unhurried.
@@ -300,8 +309,8 @@ const saveableStops = [
               <p class="mt-4 max-w-xl text-sm leading-6 text-soil-700">{reviewSourceNote}</p>
             </div>
             <div class="flex flex-col items-start gap-4 lg:items-end">
-              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-berry-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-black/15 hover:bg-berry-600">在谷歌地图查看全部评价 ↗</a>
-              <p class="max-w-xs text-xs leading-5 text-soil-700 lg:text-right">评分与评价数同步自谷歌地图（Google Maps）用户评价 · {reviewSyncStamp} · <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-berry-600 underline underline-offset-2">点击查看谷歌地图全部评价↗</a></p>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-berry-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-black/15 hover:bg-berry-600">View all reviews on Google Maps ↗</a>
+              <p class="max-w-xs text-xs leading-5 text-soil-700 lg:text-right">Rating and review count synced from Google Maps user reviews · {reviewSyncStamp} · <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-berry-600 underline underline-offset-2">View all Google Maps reviews ↗</a></p>
             </div>
           </div>
         </div>
@@ -319,15 +328,15 @@ const saveableStops = [
             <article id="opening-hours" class="field-card scroll-mt-24 rounded-[2rem] p-7 lg:col-span-5">
               <div class="flex items-start justify-between gap-5">
                 <div><p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">Opening & timing</p><h3 class="mt-2 font-display text-3xl font-bold">Start with the cool air.</h3></div>
-                <span class="rounded-full bg-leaf-100 px-3 py-1 text-sm font-bold text-leaf-700">Daily listing</span>
+                <span class="rounded-full bg-leaf-100 px-3 py-1 text-sm font-bold text-leaf-700">Verified Oct 2026</span>
               </div>
               <dl class="mt-7 divide-y divide-soil-700/10">
                 <div class="flex justify-between gap-4 py-4"><dt class="text-soil-700">Listed opening hours</dt><dd class="font-bold">6:00 AM–6:00 PM</dd></div>
                 <div class="flex justify-between gap-4 py-4"><dt class="text-soil-700">Best arrival</dt><dd class="text-right font-bold">Early morning</dd></div>
-                <div class="flex justify-between gap-4 py-4"><dt class="text-soil-700">Strong picking window</dt><dd class="text-right font-bold">Often Feb–Apr*</dd></div>
+                <div class="flex justify-between gap-4 py-4"><dt class="text-soil-700">Main picking period</dt><dd class="text-right font-bold">Oct–May*</dd></div>
                 <div class="flex justify-between gap-4 py-4"><dt class="text-soil-700">Suggested stay</dt><dd class="font-bold">1.5–2.5 hours</dd></div>
               </dl>
-              <p class="mt-4 text-sm leading-6 text-soil-700">*Harvest is weather- and crop-dependent. A good season does not guarantee every row is open for picking on a particular day.</p>
+              <p class="mt-4 text-sm leading-6 text-soil-700">*The Google Maps listing shows 6:00 AM–6:00 PM; the Baguio VISITA visitor listing gives 08:00–18:00 for the same attraction. Both are third-party listings, not an operator schedule, and individual stalls, cafés and picking plots keep their own hours. Harvest and opening windows are weather- and crop-dependent — a good season does not guarantee every row is open on a given day. Confirm time-sensitive details onsite.</p>
             </article>
 
             <article id="entrance-fee" class="ticket-edge scroll-mt-24 rounded-[2rem] bg-berry-500 p-7 text-white shadow-[var(--shadow-lift)] lg:col-span-4">
@@ -351,6 +360,36 @@ const saveableStops = [
                 <li class="flex gap-3"><span aria-hidden="true">●</span><span>Avoid blocking farm access roads while waiting.</span></li>
               </ul>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-soil-700/10 bg-leaf-700 py-16 text-cream lg:py-20" aria-labelledby="guides-heading">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-200">Detailed guides</p>
+            <h2 id="guides-heading" class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">More on fees, hours &amp; picking</h2>
+            <p class="mt-4 text-lg leading-8 text-cream/80">Short answers live on this page. For prices, sources and the day’s rate, opening-hours sources and how a pick-your-own session works, see the dedicated guides below.</p>
+          </div>
+          <div class="mt-10 grid gap-5 lg:grid-cols-3">
+            <a href="/entrance-fee/" class="group rounded-[2rem] border border-cream/20 bg-cream/8 p-7 transition hover:bg-cream/15">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-berry-200">Money &amp; tickets</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Entrance fee &amp; prices</h3>
+              <p class="mt-3 text-sm leading-6 text-cream/75">Free entry, picking by weight, parking and what to budget — with sources and update dates.</p>
+              <p class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-berry-200">Read the guide <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></p>
+            </a>
+            <a href="/opening-hours/" class="group rounded-[2rem] border border-cream/20 bg-cream/8 p-7 transition hover:bg-cream/15">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-berry-200">Timing</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Opening hours</h3>
+              <p class="mt-3 text-sm leading-6 text-cream/75">Why listings differ (6 AM vs 8 AM), stall hours and the best time of day to arrive.</p>
+              <p class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-berry-200">Read the guide <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></p>
+            </a>
+            <a href="/strawberry-picking/" class="group rounded-[2rem] border border-cream/20 bg-cream/8 p-7 transition hover:bg-cream/15">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-berry-200">Pick your own</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Strawberry picking</h3>
+              <p class="mt-3 text-sm leading-6 text-cream/75">The October–May season, peak months, festival dates and how a picking session works.</p>
+              <p class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-berry-200">Read the guide <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></p>
+            </a>
           </div>
         </div>
       </section>
@@ -527,7 +566,25 @@ const saveableStops = [
           <div class="max-w-3xl">
             <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">When to go</p>
             <h2 id="seasons-heading" class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Seasonal visit strategy</h2>
-            <p class="mt-4 text-lg leading-8 text-soil-700">La Trinidad’s highland climate stays cool all year. The table below blends typical Cordillera weather patterns with how the strawberry crop and crowds usually behave — use it to time your trip, not as a guarantee.</p>
+            <p class="mt-4 text-lg leading-8 text-soil-700">La Trinidad’s highland climate stays cool all year. The Philippine Department of Tourism’s Benguet materials describe October to May as the main strawberry-picking period, with November to February typically the strongest supply and March the Strawberry Festival month. The table below blends those patterns with typical Cordillera weather and crowds — use it to time your trip, not as a guarantee. Keep three ideas apart: the general picking months, the peak-production months, and the festival dates are not the same thing.</p>
+          </div>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-soil-700/12 bg-white/55 p-6 shadow-[var(--shadow-soft)]">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">General picking months</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">October – May</h3>
+              <p class="mt-3 leading-7 text-soil-700">The window most visitors can expect to find pick-your-own rows open, per the Department of Tourism’s Benguet materials.</p>
+            </div>
+            <div class="rounded-2xl border border-soil-700/12 bg-white/55 p-6 shadow-[var(--shadow-soft)]">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">Peak production</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">November – February</h3>
+              <p class="mt-3 leading-7 text-soil-700">Cool, dry conditions give the best supply and fruit quality. Expect the busiest farm mornings, especially on weekends.</p>
+            </div>
+            <div class="rounded-2xl border border-soil-700/12 bg-white/55 p-6 shadow-[var(--shadow-soft)]">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">Strawberry Festival</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">March</h3>
+              <p class="mt-3 leading-7 text-soil-700">La Trinidad’s harvest festival month, when the town marks the season with events and the giant strawberry cake. Crowds rise around the dates.</p>
+            </div>
           </div>
 
           <div class="mt-10 overflow-hidden rounded-[2.2rem] border border-soil-700/12 bg-cream shadow-[var(--shadow-soft)]">
@@ -580,44 +637,44 @@ const saveableStops = [
               </table>
             </div>
           </div>
-          <p class="mt-4 max-w-3xl text-xs leading-5 text-soil-700">Typical ranges are drawn from Philippine highland climate norms (cool, wet June–Oct, dry Nov–May). Actual temperature, rain and harvest volume vary year to year with weather and farm rotation.</p>
+          <p class="mt-4 max-w-3xl text-xs leading-5 text-soil-700">General picking months (October–May) follow the Philippine Department of Tourism’s Benguet materials; peak supply and the March festival sit within that window. Outside it (June–September) supply is lighter and many rows rest. Actual temperature, rain and harvest volume vary year to year with weather and farm rotation — ask the grower what is ready on the day.</p>
         </div>
       </section>
 
       <section id="ecology" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24" aria-labelledby="ecology-heading">
         <div class="max-w-3xl">
           <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">Science briefing</p>
-          <h2 id="ecology-heading" class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">气象、水质与山谷生态的综合解读</h2>
-          <p class="mt-4 text-lg leading-8 text-soil-700">把天气、灌溉用水和田间生态放在一起看，才能理解为什么 La Trinidad 的草莓有它的季节性，以及游客的每一个小动作如何影响这片山谷。下面的常年气候态来自 30 年气候平均（climate normal）的概念——用来描述“典型年份”，而不是某一天的实况。</p>
+          <h2 id="ecology-heading" class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Weather, water and valley ecology</h2>
+          <p class="mt-4 text-lg leading-8 text-soil-700">Putting the weather, irrigation water and field ecology together explains why La Trinidad’s strawberries have a season — and how small visitor actions affect the valley. The climate normals below come from the 30-year climate-average concept: they describe a “typical year”, not any single day’s conditions.</p>
         </div>
 
         <div class="mt-10 grid gap-5 lg:grid-cols-3">
           <article class="rounded-[2rem] border border-soil-700/12 bg-white/55 p-7 shadow-[var(--shadow-soft)]">
-            <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">气象 · 30 年气候平均</p>
-            <h3 class="mt-2 font-display text-2xl font-bold">凉爽高地气候</h3>
-            <p class="mt-3 leading-7 text-soil-700">La Trinidad 位于本格特冷凉高原，常年气温约 13–24°C，干季（11 月–次年 5 月）少雨、湿季（6–10 月）多雨。常年气候态是 30 年的平均，用来判断“典型月份”，不代表某一年、某一天一定如此。</p>
+            <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">Weather · 30-year normal</p>
+            <h3 class="mt-2 font-display text-2xl font-bold">Cool highland climate</h3>
+            <p class="mt-3 leading-7 text-soil-700">La Trinidad sits on Benguet’s cool upland plateau, with temperatures around 13–24°C. The dry season (November–May) is mostly rain-free and the wet season (June–October) brings more rain. Climate normals are a 30-year average used to judge a “typical month” — they do not guarantee any particular year or day.</p>
           </article>
           <article class="rounded-[2rem] border border-soil-700/12 bg-white/55 p-7 shadow-[var(--shadow-soft)]">
-            <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">水质 · 灌溉与流域</p>
-            <h3 class="mt-2 font-display text-2xl font-bold">干净的高山来水</h3>
-            <p class="mt-3 leading-7 text-soil-700">草莓垄畦靠高原溪流与灌溉系统供水，这片山谷也是 Baguio–La Trinidad 流域的一部分。田间用水越干净，浆果与蔬菜越好；不乱丢废弃物、不污染沟渠，就是保护下游的水。</p>
+            <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">Water · irrigation &amp; catchment</p>
+            <h3 class="mt-2 font-display text-2xl font-bold">Clean mountain water</h3>
+            <p class="mt-3 leading-7 text-soil-700">Strawberry beds draw on highland streams and irrigation systems, and the valley is part of the Baguio–La Trinidad watershed. The cleaner the field water, the better the berries and vegetables. Not littering and not polluting the channels is how you help protect the water downstream.</p>
           </article>
           <article class="rounded-[2rem] border border-soil-700/12 bg-white/55 p-7 shadow-[var(--shadow-soft)]">
-            <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">生态 · 田间生物</p>
-            <h3 class="mt-2 font-display text-2xl font-bold">传粉者与邻居</h3>
-            <p class="mt-3 leading-7 text-soil-700">蜜蜂等传粉昆虫对草莓结实很关键；山谷里也常见鸟类与高地小动物。保持距离、不惊扰、不乱喂，让农田与周边生境各得其所，浆果季才长久。</p>
+            <p class="text-xs font-black uppercase tracking-[0.2em] text-leaf-600">Ecology · field life</p>
+            <h3 class="mt-2 font-display text-2xl font-bold">Pollinators &amp; neighbours</h3>
+            <p class="mt-3 leading-7 text-soil-700">Bees and other pollinators are essential for the fruit to set; the valley also holds birds and small highland animals. Keep your distance, do not disturb or feed wildlife, and let the farmland and surrounding habitat each thrive — that is how the berry season lasts.</p>
           </article>
         </div>
 
         <div class="mt-6 rounded-[2.2rem] border border-soil-700/12 bg-cream p-8 shadow-[var(--shadow-soft)]">
-          <h3 class="font-display text-2xl font-bold">把三者连起来看（给游客的结论）</h3>
+          <h3 class="font-display text-2xl font-bold">Bringing the three together (for visitors)</h3>
           <ul class="mt-5 grid gap-4 sm:grid-cols-2">
-            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>干凉的 11–4 月最利于采摘与出行；湿季山谷更绿，但田埂湿滑、供给偏少。</span></li>
-            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>水质与传粉者共同决定收成：保护水源、少打扰昆虫，等于保护来年的草莓。</span></li>
-            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>当天天气以上方实时模块为准；常年气候态只用于规划大方向，不预测当天。</span></li>
-            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>高原紫外线与昼夜温差明显，出行穿搭参考天气模块的建议即可。</span></li>
+            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>Dry, cool months (roughly November–April) are best for picking and travelling; the wet season is greener but the beds are slippery and supply is lower.</span></li>
+            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>Water quality and pollinators together decide the harvest: protecting the source and disturbing fewer insects protects next year’s strawberries.</span></li>
+            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>The day’s weather follows the live module above; climate normals are only for planning the broad direction, not for predicting the day.</span></li>
+            <li class="flex gap-3 text-sm leading-6 text-soil-700"><span aria-hidden="true" class="text-berry-600">●</span><span>Highland UV and the day–night temperature swing are pronounced — follow the weather module’s packing advice.</span></li>
           </ul>
-          <p class="mt-5 text-xs leading-5 text-soil-700">气候常态参考菲律宾高原气候分区（干 11–5 月、湿 6–10 月）的长期平均；水质与生态为本地农田生境的通用科普说明。具体数值以当地气象与水文机构发布为准。</p>
+          <p class="mt-5 text-xs leading-5 text-soil-700">Climate normals follow the long-term average of the Philippine highland climate zones (dry November–May, wet June–October). Water and ecology are general science notes for the local farmland habitat. Defer to the figures published by local meteorological and water agencies.</p>
         </div>
       </section>
 
@@ -725,13 +782,13 @@ const saveableStops = [
       <section id="sources" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20" aria-labelledby="sources-heading">
         <div class="max-w-3xl">
           <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">Sources</p>
-          <h2 id="sources-heading" class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">资料来源与引用</h2>
+          <h2 id="sources-heading" class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Sources &amp; references</h2>
           <ul class="mt-6 space-y-4 text-sm leading-6 text-soil-700">
-            <li><span class="font-bold text-ink">评价</span> · 同步时间 {reviewSyncStamp} · {reviewSourceNote} <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-berry-600 underline underline-offset-2">在谷歌地图查看全部评价↗</a></li>
-            <li><span class="font-bold text-ink">地点与交通</span> · 坐标、地址与评分来自 Google 地图（Google Maps）地点信息；当地旅游背景参考 La Trinidad 旅游局与 Benguet State University 公开资料。</li>
-            <li><span class="font-bold text-ink">天气与气候</span> · 实时天气与 7 日预报由公开气象服务提供并作短时缓存；季度策略与气候科普参考菲律宾高原长期气候平均（干 11–5 月、湿 6–10 月），仅作“典型年份”参考，具体请以当地气象机构发布为准。</li>
-            <li><span class="font-bold text-ink">照片</span> · 农场与地标照片来源见项目图片说明（部分来自 Wikimedia Commons 等），版权归原作者所有。</li>
-            <li><span class="font-bold text-ink">官方旅游信息</span> · <a href={govtTourismUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-berry-600 underline underline-offset-2">Philippines Department of Tourism ↗</a></li>
+            <li><span class="font-bold text-ink">Reviews</span> · Synced {reviewSyncStamp} · {reviewSourceNote} <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-berry-600 underline underline-offset-2">View all reviews on Google Maps ↗</a></li>
+            <li><span class="font-bold text-ink">Location &amp; transport</span> · Coordinates, address and rating come from the Google Maps place listing; local tourism background references the La Trinidad tourism office and Benguet State University public materials.</li>
+            <li><span class="font-bold text-ink">Weather &amp; climate</span> · Live conditions and the 7-day forecast are provided by a public weather service and briefly cached; the seasonal strategy and climate notes reference the long-term Philippine highland climate average (dry November–May, wet June–October) as a “typical year” only. Defer to figures from local meteorological agencies.</li>
+            <li><span class="font-bold text-ink">Photos</span> · Farm and landmark photos are credited in the project image notes (some from Wikimedia Commons and similar); copyright belongs to the original authors.</li>
+            <li><span class="font-bold text-ink">Official tourism information</span> · <a href={govtTourismUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-berry-600 underline underline-offset-2">Philippines Department of Tourism ↗</a></li>
           </ul>
         </div>
       </section>
