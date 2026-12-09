@@ -1257,5 +1257,61 @@ export const nearbyPlaces: NearbyPlace[] = [
       mapsUrl: googleMaps("Kissing Clouds Agricultural Farm Marcos Highway Badiwan Poblacion Tuba Benguet"),
     },
     photo: { src: "/images/kissing-clouds-agricultural-farm-01.webp", alt: "Ragsak Cultural Group performing outdoors at the opening of Kissing Clouds Agricultural Farm in Badiwan", width: 1100, height: 619, credit: "OnePinoyStars, opening-day footage", source: "https://www.youtube.com/watch?v=AJN5kCzvQp4" },
+  },
+  {
+    topic: {
+      slug: 'sanagi-agri-tourism-farm',
+      path: '/nearby/sanagi-agri-tourism-farm/',
+      navLabel: 'Sanagi Agri-Tourism Farm',
+      metaTitle: 'Sanagi Agri-Tourism Farm in Begis | Mushroom Farm Visit',
+      metaDescription: 'Find the Bitso family’s Sanagi Agri-Tourism Farm in Begis, Tuba. Arrange a mushroom farm visit and confirm the final walking approach.',
+      heroKicker: 'Poblacion · Tuba',
+      heroTitle: 'Sanagi Agri-Tourism Farm',
+      heroIntro: 'In Begis, the Bitso family welcomes arranged visits to a working mushroom farm. Ask the host to show what an oyster mushroom looks like when it is ready to harvest, and find out which growing rooms can be visited.',
+      updated: 'Visitor guide',
+      quickFacts: [
+        { label: 'Sitio', value: 'Begis' },
+        { label: 'Barangay', value: 'Poblacion' },
+        { label: 'Specialty', value: 'Oyster mushrooms' },
+      ],
+      sections: [
+        { heading: 'Arrange time with the farm', paragraphs: [
+          'The Department of Agriculture describes Sanagi as a family enterprise that grows oyster mushrooms and sells products made from them. The Agricultural Training Institute has brought learners to the site to see how the farm works.',
+          'Ask which mushrooms are in production that week and whether the visit will include a demonstration. If you want to take a growing kit or fresh mushrooms home, confirm which items are available and how to carry them.'
+        ] },
+        { heading: 'Meet the host in Begis', paragraphs: [
+          'Use 523 Begis, Poblacion, Tuba as the farm address. The Tan-aw sa Alang café near the Badiwan Viaduct is a road landmark for the final approach. Confirm where to meet the family before walking in.',
+          'Schedule Sanagi as its own stop even if you plan to visit another farm nearby. Ask the hosts where a taxi or van can wait, since the final approach may be on foot.'
+        ] },
+      ],
+      faqs: [
+        { question: 'Which map listing leads to Sanagi?', answer: 'Look for Oyster Mushroom Sanagi Farm at 523 Begis in Poblacion, Tuba. Use the map directions to the farm and confirm the meeting point with the family.' },
+        { question: 'Can I visit without a booking?', answer: 'Contact the family in advance. They can tell you whether someone is available to show your group the growing areas.' },
+        { question: 'What can I learn in a short visit?', answer: 'Ask the host to show a mushroom ready for harvest and explain how the grower decides when to collect it.' },
+        { question: 'Can I take fresh mushrooms or a growing kit home?', answer: 'Ask for the current stock before arriving and follow the host’s packing and transport advice.' },
+        { question: 'Where can I get out of a jeepney or taxi?', answer: 'Ask about the Tan-aw sa Alang café approach near the Badiwan Viaduct and confirm the final walk with the host.' },
+        { question: 'Can a school arrange a visit?', answer: 'Send the family your group size, age range and topic in advance. Ask where the group should wait and which rooms can accommodate visitors.' },
+        { question: 'Can I take photos inside the growing rooms?', answer: 'Ask the host first. Stay with the guide, keep paths clear and leave bags and shelves in place.' },
+      ],
+    },
+    summary: 'A working oyster mushroom farm and arranged learning visits in Begis.',
+    visit: {
+      name: 'Sanagi Agri-Tourism Farm',
+      address: '523 Begis, Barangay Poblacion, Tuba, Benguet',
+      operator: 'Bitso family. The Department of Agriculture identifies Shawnie Dhale Bitso as the proprietor.',
+      access: 'Arrange a visit and confirm the meeting point near the last walking stretch in Begis.',
+      transport: 'Approach from the Aspiras–Palispis Highway near the Badiwan Viaduct. Ask where to alight for Tan-aw sa Alang and meet your farm host.',
+      source: { label: 'Department of Agriculture KADIWA', url: 'https://kadiwa.da.gov.ph/index.php/a-fruitful-journey-sanagi-mushroom-and-agri-tourism-farm/' },
+      mapsUrl: googleMaps('Oyster Mushroom Sanagi Farm 523 Begis Poblacion Tuba Benguet'),
+      directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=16.379475%2C120.543572',
+    },
+    photo: {
+      src: '/images/sanagi-agri-tourism-farm-01.webp',
+      alt: 'An oyster mushroom growing kit held inside the Sanagi farm’s growing room in Begis',
+      width: 1100,
+      height: 827,
+      credit: 'Ferdz Decena, Ironwulf En Route',
+      source: 'https://www.ironwulf.net/2024/06/discover-tuba-benguet-art-farms-eats.html',
+    },
   }
 ];
