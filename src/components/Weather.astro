@@ -85,7 +85,7 @@ const lng = props.longitude ?? 120.5877882;
   const round = (n: number | undefined) => (n == null ? '—' : Math.round(n).toString());
   const uniq = (arr: string[]) => Array.from(new Set(arr));
 
-  // Wind speed (km/h) → Beaufort level, the scale visitors recognise as "级".
+  // Wind speed (km/h) → Beaufort level, the standard Beaufort wind scale.
   const beaufort = (kmh: number) => {
     const steps = [1, 5, 11, 19, 28, 38, 49, 61, 74, 88, 102, 117];
     let level = 0;
@@ -241,7 +241,7 @@ const lng = props.longitude ?? 120.5877882;
             </div>
             <span class="text-7xl" aria-hidden="true">${info.icon}</span>
           </div>
-          <p class="mt-4 rounded-2xl bg-leaf-700/8 px-4 py-3 text-sm font-semibold text-ink">当前：${summary}</p>
+          <p class="mt-4 rounded-2xl bg-leaf-700/8 px-4 py-3 text-sm font-semibold text-ink">Current conditions: ${summary}</p>
           <dl class="mt-5 grid grid-cols-3 gap-3 border-t border-soil-700/10 pt-5 text-sm">
             <div><dt class="text-soil-700">Humidity</dt><dd class="mt-1 font-bold">${round(cur.relative_humidity_2m)}%</dd></div>
             <div><dt class="text-soil-700">Wind</dt><dd class="mt-1 font-bold">${round(cur.wind_speed_10m)} km/h</dd></div>
