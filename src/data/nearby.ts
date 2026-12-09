@@ -8,9 +8,11 @@ type NearbyPlace = {
   photo: { src: string; alt: string; width: number; height: number; credit: string; source: string };
 };
 
-const googleMaps = (query: string, placeId?: string) => {
+const googleMaps = (nameAndLocality: string) => {
+  const query = /\bBenguet\b/i.test(nameAndLocality)
+    ? `${nameAndLocality}, Philippines`
+    : `${nameAndLocality}, Benguet, Philippines`;
   const params = new URLSearchParams({ api: '1', query });
-  if (placeId) params.set('query_place_id', placeId);
   return `https://www.google.com/maps/search/?${params}`;
 };
 
@@ -91,7 +93,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: 'Use the studio entrance on the Pinsao Kalkalan Road approach. Confirm the gallery or workshop access with the studio.',
       transport: 'From Betag, arrange a ride to the studio in Sitio Atol. Give the driver the full barangay and road name.',
       source: { label: 'Municipality of La Trinidad', url: pugadSource },
-      mapsUrl: googleMaps('Pugad ni Art Studio Pinsao Kalkalan Road Puguis La Trinidad', 'ChIJcVrMolejkTMRaW8YMFt2ko8'),
+      mapsUrl: googleMaps('Pugad ni Art Studio Pinsao Kalkalan Road Puguis La Trinidad'),
       directionsUrl:'https://www.waze.com/live-map/directions/ph/car/la-trinidad/pugad-ni-art-studio?to=place.ChIJcVrMolejkTMRaW8YMFt2ko8',
     },
     photo: { src:'/images/pugad-ni-art-studio-01.jpg', alt:'Street-level entrance and upper floors of Pugad ni Art Studio in Puguis', width:2100, height:1500, credit:'Stesha Lev Tamangen / North Luzon Monitor', source:'https://northluzonmonitor.com/pugad-ni-art-studio-a-nest-of-creativity/' }
@@ -168,7 +170,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: 'Ask for the sunflower farm entrance on Bahong Road and check the posted admission and paths with staff.',
       transport: 'By road from Betag, follow the destination for the sunflower farm. For public transport, confirm the local transfer and return pickup near Alapang Junction.',
       source: { label: 'Philippine Information Agency', url:'https://mirror.pia.gov.ph/news/2024/03/01/flowers-abloom-at-bahong-sunflower-farm-in-benguet' },
-      mapsUrl: googleMaps('Bahong Sunflower Farm Bahong Road La Trinidad', 'ChIJdWdjQAqjkTMRcrLc8Cu7sY0'),
+      mapsUrl: googleMaps('Bahong Sunflower Farm Bahong Road La Trinidad'),
       directionsUrl:'https://www.waze.com/live-map/directions/ph/car/la-trinidad/bahong-sunflower-farm?to=place.ChIJdWdjQAqjkTMRcrLc8Cu7sY0',
     },
     photo: { src:'/images/bahong-sunflower-farm-01.webp', alt:'Visitors standing among blooming sunflowers at Bahong Sunflower Farm', width:1024, height:768, credit:'Bahong Sunflower Farm via TripZilla', source:'https://www.tripzilla.ph/bahong-sunflower-farm-la-trinidad-commute-guide/25914' }
@@ -208,7 +210,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: 'Use the named park entrance in Pinalyok and ask staff where to start the visit.',
       transport: 'Arrange a ride via Pico–Lamtang Road. If you travel by taxi, confirm return pickup with the driver.',
       source: { label: 'Cordillera Career Development College', url:'https://ccdc.edu.ph/ayowan-teamwork-quest-june-25-27-2024/' },
-      mapsUrl: googleMaps('Admirals Farm Park Pinalyok La Trinidad', 'ChIJybuZIJCjkTMRg_9wfXI-8dE'),
+      mapsUrl: googleMaps('Admirals Farm Park Pinalyok La Trinidad'),
       directionsUrl:'https://www.waze.com/live-map/directions/ph/car/la-trinidad/admirals-farm-park?to=place.ChIJybuZIJCjkTMRg_9wfXI-8dE',
     },
     photo: { src:'/images/admirals-farm-park-01.jpg', alt:'Flowers below timber walkways at Admirals Farm Park in Puguis', width:800, height:600, credit:'La Trinidad municipal tourism gallery', source:'https://latrinidadmayors.wixsite.com/lgu-la-trinidad' }
@@ -328,7 +330,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: 'Ask for the museum building in the capitol compound. Galleries are on the second floor.',
       transport: 'Use the provincial capitol destination from Betag and ask for the museum building once you reach the compound.',
       source: { label: 'Philippine Information Agency', url:'https://pia.gov.ph/news/beyond-artifacts-benguet-museum-keeps-benguets-history-identity-alive/' },
-      mapsUrl: googleMaps('Benguet Provincial Capitol Museum Poblacion La Trinidad Benguet'),
+      mapsUrl: googleMaps('Benguet Museum beside Provincial Capitol Km 6 Poblacion La Trinidad Benguet'),
       directionsUrl:'https://www.waze.com/live-map/directions/benguet-provincial-capitol-museum-la-trinidad?to=place.w.79036581.790300270.5944840',
     },
     photo: { src:'/images/benguet-provincial-museum-01.jpg', alt:'Visitors studying a diorama at Benguet Provincial Museum in Poblacion', width:717, height:800, credit:'Traveller photo via Tripadvisor', source:'https://www.tripadvisor.com.ph/Attraction_Review-g676743-d5970489-Reviews-Benguet_Province_Museum-La_Trinidad_Benguet_Province_Cordillera_Region_Luzon.html' }
@@ -407,7 +409,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: 'Confirm day access with the venue and use the named entrance shown on the driving map.',
       transport: 'Arrange a drop-off and return ride on the Wangal approach. Ask the venue about the final turn from the road.',
       source: { label: 'La Trinidad tourism partners programme', url:'https://mirror.pia.gov.ph/news/2023/10/06/tourism-partners-stakeholders-recognized-in-1st-la-trinidad-tourism-awards' },
-      mapsUrl: googleMaps('Avong nen Romy Lower Wangal Road La Trinidad', 'ChIJi8YF_FOikTMRo_0LeLvZoDQ'),
+      mapsUrl: googleMaps('Avong nen Romy Lower Wangal Road La Trinidad'),
       directionsUrl:'https://www.waze.com/live-map/directions/avong-nen-romy-lower-wangal-rd-la-trinidad?to=place.w.79036581.790169198.24611416',
     },
     photo: { src:'/images/avong-nen-romy-01.jpg', alt:'Thatched shelter beside a tree-lined path at Avong nen Romy in Wangal', width:800, height:600, credit:'La Trinidad municipal tourism gallery', source:'https://latrinidadmayors.wixsite.com/lgu-la-trinidad' }
@@ -450,7 +452,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Confirm flowering areas and visiting access with the farm. Follow the named Shilan Road pin.",
       transport: "Arrange the final ride on Shilan Road and confirm the return pickup. For a jeepney transfer, ask the farm about the current approach via Tacdian.",
       source: { label: "Philippine Information Agency", url: "https://pia.gov.ph/news/sunflowers-to-sustainable-tourism-shilan-blossoms-into-community-tourism-village/" },
-      mapsUrl: googleMaps("DarJane’s Garden Shilan Road La Trinidad", "ChIJfxxKzGKlkTMRgTY2hU_YKVo"),
+      mapsUrl: googleMaps("DarJane’s Garden Shilan Road La Trinidad"),
       directionsUrl: "https://www.waze.com/live-map/directions/ph/car/la-trinidad/darjanes-garden?to=place.ChIJfxxKzGKlkTMRgTY2hU_YKVo",
     },
     photo: { src: "/images/darjanes-garden-01.jpg", alt: "Sunflower beds at DarJane’s Garden in Shilan", width: 351, height: 144, credit: "La Trinidad municipal tourism gallery", source: "https://latrinidadmayors.wixsite.com/lgu-la-trinidad" },
@@ -664,7 +666,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Ask the barangay about the Puguis Japanese Trail and Longlong Police Outpost approaches before walking in.",
       transport: "From Betag, arrange a drop-off at the confirmed approach and agree on a return pickup at the same landmark.",
       source: { label: "Municipality of La Trinidad", url: "https://www.latrinidadbenguet.com/post/lt-wraps-up-bible-week-celebration-with-eco-guardianship-activities" },
-      mapsUrl: googleMaps("Warriors Nest Puguis Communal Forest La Trinidad Benguet"),
+      mapsUrl: googleMaps("Puguis Communal Forest Warriors Nest Puguis La Trinidad Benguet"),
     },
     photo: { src: "/images/puguis-communal-forest-01.webp", alt: "La Trinidad community participants gathered among pines in Puguis Communal Forest", width: 1100, height: 508, credit: "Municipality of La Trinidad", source: "https://www.latrinidadbenguet.com/post/lt-wraps-up-bible-week-celebration-with-eco-guardianship-activities" },
   },
@@ -874,7 +876,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Ask the association for the assigned registration and trail start. Confirm conditions before leaving for Tuel.",
       transport: "Arrange road transport from La Trinidad to the confirmed Sayangan meeting point and agree on a return pickup.",
       source: { label: "Benguet Provincial Tourism", url: "https://tourism.benguet.gov.ph/tourist_spots/bayokbok-falls/" },
-      mapsUrl: googleMaps("Bayokbok Falls SBFRA Sayangan Tuel Tublay Benguet"),
+      mapsUrl: googleMaps("Bayokbok Falls Sitio Sayangan Barangay Tuel Tublay Benguet"),
       directionsUrl: "https://www.travelagents10.com/PH/Tublay/1049947038208470/Bayokbok-Falls---SBFRA",
       directionsLabel: "Check the local access notices",
     },
@@ -961,7 +963,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Use the named orchard entrance in Amcaway and confirm picking access before entering the rows.",
       transport: "Travel from La Trinidad toward Tublay, then take the Amcaway approach off the Labey–Lacamen route. Confirm the final turn with the farm.",
       source: { label: "Amando’s Lemon Farm", url: "https://web.facebook.com/AmandosLemonFarm" },
-      mapsUrl: googleMaps("Amando's Lemon Farm Amcaway Tublay Benguet", "ChIJIWyUl_2lkTMRQmZgv_OXEWc"),
+      mapsUrl: googleMaps("Amando's Lemon Farm Amcaway Tublay Benguet"),
       directionsUrl: "https://www.waze.com/live-map/directions/ph/car/tublay/amandos-lemon-farm?to=place.ChIJIWyUl_2lkTMRQmZgv_OXEWc",
     },
     photo: { src: "/images/amandos-lemon-farm-01.webp", alt: "Visitors holding baskets in the lemon orchard at Amando’s Farm in Tublay", width: 720, height: 960, credit: "Amando’s Farm via Manila Bulletin", source: "https://mb.com.ph/2023/9/21/when-life-gives-you-lemons-how-a-lemon-farm-in-benguet-increased-profits-through-agritourism" },
@@ -1085,7 +1087,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Use the Riverview entrance on Asin Road and ask for day-swimmer check-in.",
       transport: "Arrange a separate drive from La Trinidad to Asin. Agree where to meet your driver at the gate for the return.",
       source: { label: "Riverview Waterpark visitor information", url: "https://gocloudasia.net/riverview/content.php?content_id=14&no_redirect=true" },
-      mapsUrl: googleMaps("Riverview Waterpark Asin Road Nangalisan Tuba Benguet", "ChIJvQPF206fkTMRM6atiMc3YXQ"),
+      mapsUrl: googleMaps("Riverview Waterpark Asin Road Nangalisan Tuba Benguet"),
       directionsUrl: "https://www.waze.com/live-map/directions/riverview-water-park-asin-rd-tuba?to=place.w.78971044.789775979.3362030",
     },
     photo: { src: "/images/riverview-waterpark-01.webp", alt: "Riverview Waterpark Hotel and Restaurant sign above the entrance in Asin", width: 700, height: 466, credit: "Riverview Waterpark", source: "https://gocloudasia.net/riverview/gallery.php" },
@@ -1127,7 +1129,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Use the Palm Grove resort gate and check current day-swimmer and soaking arrangements.",
       transport: "Travel separately from La Trinidad via the Asin Road approach. Schedule the return pickup at Palm Grove.",
       source: { label: "Palm Grove Hot Springs and Mountain Resort", url: "https://palmgrovehotspringsandmountainresort.com/contactus.html" },
-      mapsUrl: googleMaps("Palm Grove Hot Springs and Mountain Resort Asin Nangalisan Tuba", "ChIJY2ptHUufkTMRCrWLOk3_ELc"),
+      mapsUrl: googleMaps("Palm Grove Hot Springs and Mountain Resort Asin Nangalisan Tuba"),
       directionsUrl: "https://www.waze.com/live-map/directions/ph/car/tuba/palm-grove-hot-springs-and-mountain-resort?to=place.ChIJY2ptHUufkTMRCrWLOk3_ELc",
     },
     photo: { src: "/images/palm-grove-hot-springs-01.webp", alt: "Open-air swimming pool and blue and yellow slides at Palm Grove in Asin", width: 1100, height: 733, credit: "Palm Grove property gallery via KKday", source: "https://www.kkday.com/en-au/hotel/product/481616" },
@@ -1212,7 +1214,7 @@ export const nearbyPlaces: NearbyPlace[] = [
       access: "Arrange the visit with the agriculture office, then confirm the farm’s Bulala gate and meeting point.",
       transport: "Travel west from La Trinidad to Sablan. Confirm the Bayabas–Bulala approach and organise your return from the same gate.",
       source: { label: "Agricultural Training Institute farm validation report", url: "https://ati2.da.gov.ph/ati-car/content/sites/default/files/2026-01/11_November20260106082044.pdf#page=10" },
-      mapsUrl: googleMaps("Benguet Agri Eco Park Bulala Bayabas Sablan Benguet", "ChIJPZBVMZGZkTMROF6QDBmelYY"),
+      mapsUrl: googleMaps("Benguet Agri Eco Park Bulala Bayabas Sablan Benguet"),
       directionsUrl: "https://www.waze.com/live-map/directions/ph/ilocos-region/sablan/benguet-agri-eco-park?to=place.ChIJPZBVMZGZkTMROF6QDBmelYY",
     },
     photo: { src: "/images/benguet-agro-eco-farm-01.webp", alt: "Aerial photograph of growing plots and farm buildings at Benguet Agro-Eco Farm in Sablan", width: 487, height: 310, credit: "Agricultural Training Institute Cordillera annual report", source: "https://ati2.da.gov.ph/ati-car/content/sites/default/files/2026-01/ANNUAL%20REPORT%202024%20ATI-CAR.pdf#page=29" },

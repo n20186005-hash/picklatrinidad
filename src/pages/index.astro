@@ -238,6 +238,7 @@ const saveableStops = [
             <div class="mt-8 flex flex-wrap gap-3">
               <a href="#visit" class="rounded-full bg-berry-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-black/15 hover:bg-berry-600">Plan your farm morning</a>
               <a href="#gallery" class="rounded-full border border-cream/25 bg-cream/8 px-6 py-3.5 font-bold text-cream hover:bg-cream/15">See real photos</a>
+              <a href="#nearby" class="rounded-full border border-cream/25 bg-cream/8 px-6 py-3.5 font-bold text-cream hover:bg-cream/15">Explore nearby places</a>
             </div>
             <ul class="mt-8 flex max-w-xl flex-wrap gap-2 text-sm font-semibold">
               <li class="rounded-full border border-white/20 bg-white/8 px-4 py-2">Open daily 6:00 AM–6:00 PM</li>
@@ -465,9 +466,9 @@ const saveableStops = [
         </div>
       </section>
 
-      <section id="nearby" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
+      <section id="nearby" aria-labelledby="nearby-title" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
         <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div class="max-w-3xl"><p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">Nearby food & side trips</p><h2 class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Landmarks &amp; attractions around {place.commonName}</h2></div>
+          <div class="max-w-3xl"><p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">Nearby food & side trips</p><h2 id="nearby-title" class="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Landmarks &amp; attractions around {place.commonName}</h2></div>
           <p class="max-w-md leading-7 text-soil-700">Pair the farm with one meal and one ridge or garden stop. When visiting {place.commonName}, you can also explore surrounding landmarks and points of interest, including {nearbyLandmark1} and {nearbyLandmark2}. It keeps the route simple and gives the valley room to breathe.</p>
         </div>
 
