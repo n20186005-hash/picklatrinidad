@@ -1,0 +1,52 @@
+---
+import type { TopicContent } from '../data/topics';
+
+interface Props {
+  sections: TopicContent['sections'];
+  heading?: 'h2' | 'h3';
+}
+
+const { sections, heading: Heading = 'h2' } = Astro.props;
+---
+<div class="mt-12 space-y-12">
+  {sections.map((section, index) => (
+    <section aria-labelledby={`topic-section-${index}`}>
+      <Heading id={`topic-section-${index}`} class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{section.heading}</Heading>
+      {section.paragraphs && section.paragraphs.map((para) => (
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-soil-700">{para}</p>
+      ))}
+      {section.bullets && (
+        <ul class="mt-5 max-w-3xl space-y-3 text-soil-700">
+          {section.bullets.map((item) => (
+            <li class="flex gap-3 text-base leading-7"><span aria-hidden="true" class="mt-1 text-berry-600">●</span><span>{item}</span></li>
+          ))}
+        </ul>
+      )}
+      {section.table && (
+        <div class="mt-6 overflow-hidden rounded-2xl border border-soil-700/12 bg-cream shadow-[var(--shadow-soft)]">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] text-left text-sm">
+              <thead class="bg-leaf-700 text-cream">
+                <tr>
+                  {section.table.columns.map((col) => <th class="px-5 py-4 font-bold">{col}</th>)}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-soil-700/10">
+                {section.table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, i) => (
+                      <td class:list={["px-5 py-4 align-top", i === 0 ? "font-bold text-ink" : "text-soil-700"]}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+      {section.note && (
+        <p class="mt-4 max-w-3xl text-sm leading-6 text-soil-700">{section.note}</p>
+      )}
+    </section>
+  ))}
+</div>

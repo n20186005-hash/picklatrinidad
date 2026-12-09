@@ -1,0 +1,20 @@
+---
+import type { TopicContent } from '../data/topics';
+
+const { faqs } = Astro.props as Pick<TopicContent, 'faqs'>;
+---
+<section class="mt-14 rounded-[2.4rem] border border-soil-700/12 bg-white/55 p-8 shadow-[var(--shadow-soft)] sm:p-12" aria-labelledby="topic-faq-heading">
+  <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">On this page</p>
+  <h2 id="topic-faq-heading" class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Frequently asked questions</h2>
+  <div class="mt-8 divide-y divide-soil-700/15 border-y border-soil-700/15">
+    {faqs.map((faq) => (
+      <details class="group py-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-2 font-display text-xl font-bold sm:text-2xl">
+          <span>{faq.question}</span>
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-berry-600 transition-transform group-open:rotate-45" aria-hidden="true">＋</span>
+        </summary>
+        <p class="max-w-3xl pb-3 pr-12 pt-3 leading-7 text-soil-700">{faq.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

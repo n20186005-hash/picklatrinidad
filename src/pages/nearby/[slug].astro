@@ -1,8 +1,11 @@
 ---
 import SubpageLayout from '../../components/SubpageLayout.astro';
+import TopicSections from '../../components/TopicSections.astro';
+import TopicFaq from '../../components/TopicFaq.astro';
 import { nearbyPlaces } from '../../data/nearby';
 import { nearbyExperiences } from '../../data/nearby-experience';
 import { nearbyPhotoExtras } from '../../data/nearby-photos';
+import { nearbyVisitPlans } from '../../data/nearby-visit-plans';
 import { TOPICS } from '../../data/topics';
 
 export const getStaticPaths = () => nearbyPlaces.map((place) => ({
@@ -13,39 +16,121 @@ export const getStaticPaths = () => nearbyPlaces.map((place) => ({
 const { place } = Astro.props;
 const { photo, visit } = place;
 const experience = nearbyExperiences[place.topic.slug];
+const plan = nearbyVisitPlans[place.topic.slug];
 const extraPhotos = nearbyPhotoExtras[place.topic.slug] ?? [];
-const topic = { ...place.topic, faqs: [...place.topic.faqs, experience.faq] };
+const topic = { ...place.topic, faqs: [...place.topic.faqs, experience.faq, ...plan.faqs] };
 const guides = TOPICS.map(({ path, navLabel, slug }) => ({ path, navLabel, slug }));
+const heading = 'font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl';
+const prose = 'mt-4 max-w-3xl text-lg leading-8 text-soil-700';
+const link = 'font-semibold text-leaf-700 underline underline-offset-2';
+const ratingText = plan.rating && `${plan.rating.score.toFixed(1)} / 5 · ${plan.rating.count.toLocaleString('en-PH')} Tripadvisor reviews`;
+const card = 'rounded-[2rem] border border-soil-700/15 bg-cream p-5 sm:p-8';
+const facts = [
+  { label: 'Official name', value: visit.name },
+  { label: 'Attraction type', value: plan.kind },
+  { label: 'Location', value: `${visit.address}, Philippines` },
+  { label: 'Suggested time', value: plan.time },
+  ...topic.quickFacts,
+];
 ---
-<SubpageLayout {topic} {guides} image={photo} {visit}>
-  <section slot="about" class="mb-10 rounded-[2rem] border border-soil-700/15 bg-cream p-5 sm:p-8" aria-labelledby="about-place">
-    <h2 id="about-place" class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">About {topic.heroTitle}</h2>
-    <p class="mt-4 max-w-3xl text-lg leading-8 text-soil-700">{experience.about}</p>
-    <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-leaf-700">
-      {[visit.source, ...(experience.backgroundSource ? [experience.backgroundSource] : [])].map(({ label, url }) => (
-        <li><a class="underline underline-offset-2" href={url}>{label} ↗</a></li>
-      ))}
-    </ul>
-  </section>
-
-  <figure class="mb-10 overflow-hidden rounded-[2rem] bg-white/60 shadow-[var(--shadow-soft)]">
-    <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} class="mx-auto block h-auto max-h-[36rem] w-full object-contain" />
-    <figcaption class="p-4 text-sm text-soil-700">Photo by <a class="underline underline-offset-2" href={photo.source}>{photo.credit}</a></figcaption>
-  </figure>
-
-  <div slot="experience" class="mt-12 space-y-12">
-    <section aria-labelledby="what-to-notice">
-      <h2 id="what-to-notice" class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">What to look for</h2>
-      <p class="mt-5 max-w-3xl text-lg leading-8 text-soil-700">{experience.observation}</p>
+<SubpageLayout {topic} {guides} image={photo} {visit} visitHero={{ tagline: plan.tagline, hours: plan.hoursLabel, rating: ratingText }}>
+  <div class="space-y-10">
+    <section aria-labelledby="explore-place">
+      <h2 id="explore-place" class={heading}>Explore {topic.heroTitle}</h2>
+      <p class={prose}>{topic.heroIntro}</p>
+      <p class={prose}>{plan.introduction}</p>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        <section class={card} aria-labelledby="visit-tips">
+          <h3 id="visit-tips" class="font-display text-2xl font-bold text-ink">Visit tips</h3>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-soil-700 marker:text-berry-600">
+            {plan.tips.map((tip) => <li>{tip}</li>)}
+          </ul>
+        </section>
+        <section class={card} aria-labelledby="place-highlights">
+          <h3 id="place-highlights" class="font-display text-2xl font-bold text-ink">Highlights</h3>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-soil-700 marker:text-berry-600">
+            {plan.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+        </section>
+      </div>
     </section>
+
+    <section class={card} aria-labelledby="about-place">
+      <h2 id="about-place" class={heading}>About {topic.heroTitle}</h2>
+      <p class={prose}>{experience.about}</p>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {[visit.source, experience.backgroundSource].filter((source) => source !== undefined).map(({ label, url }) => (
+          <li><a class={link} href={url}>{label} ↗</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={card} aria-labelledby="visit-details-title">
+      <h2 id="visit-details-title" class={heading}>Basic information</h2>
+      <table class="mt-4 w-full text-left leading-7 text-soil-700" aria-labelledby="visit-details-title">
+        <tbody class="divide-y divide-soil-700/15">
+          {facts.map(({ label, value }) => (
+            <tr>
+              <th scope="row" class="w-2/5 py-3 pr-3 align-top font-bold text-ink sm:w-1/3">{label}</th>
+              <td class="py-3 align-top">{value}</td>
+            </tr>
+          ))}
+          {plan.contact && (
+            <tr>
+              <th scope="row" class="py-3 pr-3 align-top font-bold text-ink">Contact</th>
+              <td class="py-3"><a class={link} href={plan.contact.url}>{plan.contact.label}</a></td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </section>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class={card} aria-labelledby="opening-hours">
+        <h2 id="opening-hours" class={heading}>Opening hours</h2>
+        <p class={prose}>{plan.hours}</p>
+        {plan.detailsLink && <p class="mt-4"><a class={link} href={plan.detailsLink.url}>{plan.detailsLink.label} ↗</a></p>}
+      </section>
+      <section class={card} aria-labelledby="ticket-prices">
+        <h2 id="ticket-prices" class={heading}>Admission and prices</h2>
+        <p class={prose}>{plan.cost}</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="getting-there">
+      <h2 id="getting-there" class={heading}>How to get there</h2>
+      <p class={prose}>{visit.transport}</p>
+      <p class={prose}>{visit.access}</p>
+      {visit.directionsUrl && <p class="mt-4"><a class={link} href={visit.directionsUrl}>{visit.directionsLabel ?? 'Alternative directions'} ↗</a></p>}
+    </section>
+
+    <section aria-labelledby="discover-place">
+      <h2 id="discover-place" class={heading}>Discover what makes this place special</h2>
+      <figure class="mt-6 overflow-hidden rounded-[2rem] bg-white/60 shadow-[var(--shadow-soft)]">
+        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} class="mx-auto block h-auto max-h-[36rem] w-full object-contain" />
+        <figcaption class="p-4 text-sm text-soil-700">Photo by <a class="underline underline-offset-2" href={photo.source}>{photo.credit}</a></figcaption>
+      </figure>
+      <h3 id="what-to-notice" class="mt-6 font-display text-2xl font-bold text-ink sm:text-3xl">What to look for</h3>
+      <p class={prose}>{experience.observation}</p>
+      <TopicSections sections={topic.sections} heading="h3" />
+    </section>
+
     <section aria-labelledby="walking-route">
-      <h2 id="walking-route" class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Suggested walking route</h2>
+      <h2 id="walking-route" class={heading}>Suggested walking route</h2>
       <ol class="mt-5 max-w-3xl list-decimal space-y-3 pl-7 leading-7 text-soil-700 marker:font-bold marker:text-berry-600">
         {experience.route.map((step) => <li class="pl-1">{step}</li>)}
       </ol>
     </section>
+
+    <section class={card} aria-labelledby="visitor-guidelines">
+      <h2 id="visitor-guidelines" class={heading}>Visitor guidelines</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-5 leading-7 text-soil-700 marker:text-berry-600">
+        {plan.guidelines.map((guideline) => <li>{guideline}</li>)}
+      </ul>
+    </section>
+
     <section aria-labelledby="photo-spots">
-      <h2 id="photo-spots" class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">Photo spots</h2>
+      <h2 id="photo-spots" class={heading}>Photo spots</h2>
       <dl class="mt-5 grid gap-4 sm:grid-cols-2">
         {experience.viewpoints.map(({ name, tip }) => (
           <div class="rounded-2xl border border-soil-700/12 bg-white/60 p-5">
@@ -54,21 +139,44 @@ const guides = TOPICS.map(({ path, navLabel, slug }) => ({ path, navLabel, slug 
           </div>
         ))}
       </dl>
+      {extraPhotos.length > 0 && (
+        <section class="mt-6" aria-labelledby="place-gallery">
+          <h3 id="place-gallery" class="font-display text-2xl font-bold text-ink sm:text-3xl">More photos of {topic.heroTitle}</h3>
+          <div class:list={["mt-5 grid gap-5", extraPhotos.length > 1 ? "sm:grid-cols-2" : "max-w-2xl"]}>
+            {extraPhotos.map((image) => (
+              <figure class="overflow-hidden rounded-2xl border border-soil-700/12 bg-white/60">
+                <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class="block h-auto w-full" />
+                <figcaption class="p-4 text-sm leading-6 text-soil-700">
+                  {image.alt}. <a class="underline underline-offset-2" href={image.source}>{image.credit} ↗</a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
     </section>
-    {extraPhotos.length > 0 && (
-      <section aria-labelledby="place-gallery">
-        <h2 id="place-gallery" class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">More photos of {topic.heroTitle}</h2>
-        <div class:list={["mt-5 grid gap-5", extraPhotos.length > 1 ? "sm:grid-cols-2" : "max-w-2xl"]}>
-          {extraPhotos.map((image) => (
-            <figure class="overflow-hidden rounded-2xl border border-soil-700/12 bg-white/60">
-              <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" class="block h-auto w-full" />
-              <figcaption class="p-4 text-sm leading-6 text-soil-700">
-                {image.alt}. <a class="underline underline-offset-2" href={image.source}>{image.credit} ↗</a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
+
+    <section aria-labelledby="where-to-stay">
+      <h2 id="where-to-stay" class={heading}>Where to stay</h2>
+      <p class={prose}>{plan.stay}</p>
+    </section>
+
+    <TopicFaq faqs={topic.faqs} />
+
+    <section class={card} aria-labelledby="visitor-reviews">
+      <h2 id="visitor-reviews" class={heading}>Visitor ratings and reviews</h2>
+      <p class={prose}>{plan.reviewFocus}</p>
+      {plan.rating && (
+        <p class="mt-4 text-soil-700"><a class={link} href={plan.rating.url}>{ratingText} ↗</a>. Checked <time datetime="2026-12-09">9 December 2026</time>.</p>
+      )}
+      {visit.reviews && <p class="mt-3">{visit.reviews.rating} out of 5 from {visit.reviews.count.toLocaleString('en-PH')} reviews, recorded {visit.reviews.date}.</p>}
+      <p class="mt-4"><a class={link} data-place-map="details" href={visit.mapsUrl}>See current ratings and reviews for {visit.name} on Google Maps ↗</a></p>
+    </section>
+
+    <section class={card} aria-labelledby="location-map">
+      <h2 id="location-map" class={heading}>Address and map</h2>
+      <address class="mt-4 not-italic leading-7 text-soil-700">{visit.address}, Philippines</address>
+      <p class="mt-4"><a class={link} data-place-map="directions" href={visit.mapsUrl}>Open {visit.name} in Google Maps ↗</a></p>
+    </section>
   </div>
 </SubpageLayout>

@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import type { TopicContent } from '../data/topics';
 import VisitorDetails from './VisitorDetails.astro';
+import TopicSections from './TopicSections.astro';
+import TopicFaq from './TopicFaq.astro';
 import { nearbyPlaces } from '../data/nearby';
 import { farmMapsUrl, farmReviews, farmVisit, type VisitDetails } from '../data/farm-visit';
 
@@ -10,10 +12,11 @@ type Props = {
   topic: TopicContent;
   guides: GuideLink[];
   visit?: VisitDetails;
+  visitHero?: { tagline: string; hours: string; rating?: string };
   image?: { src: string; alt: string; width: number; height: number };
 };
 
-const { topic, guides, image, visit } = Astro.props;
+const { topic, guides, image, visit, visitHero } = Astro.props;
 
 const site = 'https://picklatrinidad.com';
 const canonicalUrl = new URL(topic.path, site).toString();
@@ -156,7 +159,13 @@ const morePlaces = [
         <div class="relative mx-auto max-w-5xl px-5 pb-14 pt-10 lg:px-8">
           <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-200">{topic.heroKicker}</p>
           <h1 class="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-6xl">{topic.heroTitle}</h1>
-          <p class="mt-6 max-w-3xl text-lg leading-8 text-cream/80">{topic.heroIntro}</p>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-cream/80">{visitHero?.tagline ?? topic.heroIntro}</p>
+          {visit && visitHero && (
+            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-cream">
+              <a class="underline underline-offset-4" href="#visitor-reviews">{visitHero.rating ?? "Visitor ratings and reviews"}</a>
+              <a class="underline underline-offset-4" href="#opening-hours">{visitHero.hours}</a>
+            </div>
+          )}
           {visit && (
             <div class="mt-7 flex flex-wrap gap-3">
               <a data-place-map="hero" href={mapsUrl} class="rounded-full bg-cream px-5 py-3 text-sm font-bold text-leaf-700 hover:bg-white">Find {visit.name} on Google Maps ↗</a>
@@ -168,78 +177,22 @@ const morePlaces = [
       </section>
 
       <article class="mx-auto max-w-5xl px-5 py-14 lg:px-8">
-        <slot name="about" />
-        <slot />
-        <VisitorDetails {...(visit ?? { ...farmVisit, reviews: farmReviews })} hasAbout={Boolean(visit)} />
-        <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {topic.quickFacts.map((fact) => (
-            <div class="rounded-2xl border border-soil-700/12 bg-white/60 p-5 shadow-[var(--shadow-soft)]">
-              <dt class="text-xs font-black uppercase tracking-wider text-berry-600">{fact.label}</dt>
-              <dd class="mt-2 font-display text-xl font-bold leading-tight text-ink">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div class="mt-12 space-y-12">
-          {topic.sections.map((section) => (
-            <section aria-labelledby={section.heading.replace(/\s+/g, '-').toLowerCase()}>
-              <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{section.heading}</h2>
-              {section.paragraphs && section.paragraphs.map((para) => (
-                <p class="mt-5 max-w-3xl text-lg leading-8 text-soil-700">{para}</p>
-              ))}
-              {section.bullets && (
-                <ul class="mt-5 max-w-3xl space-y-3 text-soil-700">
-                  {section.bullets.map((item) => (
-                    <li class="flex gap-3 text-base leading-7"><span aria-hidden="true" class="mt-1 text-berry-600">●</span><span>{item}</span></li>
-                  ))}
-                </ul>
-              )}
-              {section.table && (
-                <div class="mt-6 overflow-hidden rounded-2xl border border-soil-700/12 bg-cream shadow-[var(--shadow-soft)]">
-                  <div class="overflow-x-auto">
-                    <table class="w-full min-w-[640px] text-left text-sm">
-                      <thead class="bg-leaf-700 text-cream">
-                        <tr>
-                          {section.table.columns.map((col) => <th class="px-5 py-4 font-bold">{col}</th>)}
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-soil-700/10">
-                        {section.table.rows.map((row) => (
-                          <tr>
-                            {row.map((cell, i) => (
-                              <td class:list={["px-5 py-4 align-top", i === 0 ? "font-bold text-ink" : "text-soil-700"]}>{cell}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+        {visit ? <slot /> : (
+          <>
+            <VisitorDetails {...farmVisit} reviews={farmReviews} />
+            <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {topic.quickFacts.map((fact) => (
+                <div class="rounded-2xl border border-soil-700/12 bg-white/60 p-5 shadow-[var(--shadow-soft)]">
+                  <dt class="text-xs font-black uppercase tracking-wider text-berry-600">{fact.label}</dt>
+                  <dd class="mt-2 font-display text-xl font-bold leading-tight text-ink">{fact.value}</dd>
                 </div>
-              )}
-              {section.note && (
-                <p class="mt-4 max-w-3xl text-sm leading-6 text-soil-700">{section.note}</p>
-              )}
-            </section>
-          ))}
-        </div>
+              ))}
+            </dl>
+            <TopicSections sections={topic.sections} />
+          </>
+        )}
 
-        <slot name="experience" />
-
-        <section class="mt-14 rounded-[2.4rem] border border-soil-700/12 bg-white/55 p-8 shadow-[var(--shadow-soft)] sm:p-12" aria-labelledby="topic-faq-heading">
-          <p class="text-xs font-black uppercase tracking-[0.28em] text-berry-600">On this page</p>
-          <h2 id="topic-faq-heading" class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Frequently asked questions</h2>
-          <div class="mt-8 divide-y divide-soil-700/15 border-y border-soil-700/15">
-            {topic.faqs.map((faq) => (
-              <details class="group py-5">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-2 font-display text-xl font-bold sm:text-2xl">
-                  <span>{faq.question}</span>
-                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-berry-600 transition-transform group-open:rotate-45" aria-hidden="true">＋</span>
-                </summary>
-                <p class="max-w-3xl pb-3 pr-12 pt-3 leading-7 text-soil-700">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        {!visit && <TopicFaq faqs={topic.faqs} />}
 
         {morePlaces.length > 0 && (
           <section class="mt-14" aria-labelledby="nearby-guides-heading">
