@@ -1,4 +1,6 @@
 ---
+import { farmReviews } from '../data/farm-visit';
+import { nearbyPlaces } from '../data/nearby';
 import '../styles/global.css';
 import Weather from '../components/Weather.astro';
 
@@ -15,14 +17,14 @@ const place = {
   address: 'Swamp Area, ID-58, Strawberry Valley Hotel, Strawberry Farm Rd, La Trinidad, 2601 Benguet, Philippines',
   latitude: 16.4580848,
   longitude: 120.5877882,
-  rating: 4.3,
-  ratingCount: 4105,
+  rating: farmReviews.rating,
+  ratingCount: farmReviews.count,
   opens: '06:00',
   closes: '18:00'
 };
 
 // Review data is shown on the page only (with source attribution) and is deliberately kept out of JSON-LD.
-const reviewSyncStamp = 'October 2026';
+const reviewSyncStamp = farmReviews.date;
 const reviewSourceNote = 'Synced from Google Maps user reviews, October 2026; copyright belongs to the original authors and Google Maps.';
 const govtTourismUrl = 'https://www.tourism.gov.ph/';
 const nearbyLandmark1 = 'Baguio City';
@@ -485,7 +487,18 @@ const saveableStops = [
             <div class="mt-6 divide-y divide-leaf-700/10">
               <article class="py-5 first:pt-0"><div class="flex justify-between gap-4"><div><h4 class="font-bold">Mt. Kalugong Cultural Village</h4><p class="mt-1 text-sm text-soil-700">Rock formations, Cordillera views and a cultural-village atmosphere.</p></div><button type="button" class="save-button h-fit rounded-full border border-leaf-700/20 bg-white px-3 py-2 text-xs font-bold" data-save-item data-id="mt-kalugong" data-name="Mt. Kalugong Cultural Village" data-meta="La Trinidad side trip">＋ Save</button></div></article>
               <article class="py-5"><div class="flex justify-between gap-4"><div><h4 class="font-bold">Mt. Yangbew</h4><p class="mt-1 text-sm text-soil-700">A short ridge hike with open valley views; best if you still have energy.</p></div><button type="button" class="save-button h-fit rounded-full border border-leaf-700/20 bg-white px-3 py-2 text-xs font-bold" data-save-item data-id="mt-yangbew" data-name="Mt. Yangbew" data-meta="Short ridge hike">＋ Save</button></div></article>
-              <article class="pt-5"><div class="flex justify-between gap-4"><div><h4 class="font-bold">Mount Costa</h4><p class="mt-1 text-sm text-soil-700">Landscaped gardens for a slower, more polished afternoon stop.</p></div><button type="button" class="save-button h-fit rounded-full border border-leaf-700/20 bg-white px-3 py-2 text-xs font-bold" data-save-item data-id="mount-costa" data-name="Mount Costa" data-meta="Garden side trip">＋ Save</button></div></article>
+              <article class="pt-5"><div class="flex justify-between gap-4"><div><h4 class="font-bold"><a class="text-leaf-700 underline underline-offset-2" href="/nearby/mount-costa/">Mount Costa</a></h4><p class="mt-1 text-sm text-soil-700">Landscaped gardens for a slower, more polished afternoon stop.</p></div><button type="button" class="save-button h-fit rounded-full border border-leaf-700/20 bg-white px-3 py-2 text-xs font-bold" data-save-item data-id="mount-costa" data-name="Mount Costa" data-meta="Garden side trip">＋ Save</button></div></article>
+              <details class="group mt-5">
+                <summary class="cursor-pointer py-5 font-bold text-leaf-700 underline underline-offset-2">Explore nearby attraction guides</summary>
+                <div class="divide-y divide-leaf-700/10">
+                  {nearbyPlaces.filter(({ topic }) => topic.slug !== 'mount-costa').map(({ topic, summary }) => (
+                    <article class="py-5 first:pt-0">
+                      <h4 class="font-bold"><a class="text-leaf-700 underline underline-offset-2" href={topic.path}>{topic.navLabel}</a></h4>
+                      <p class="mt-1 text-sm text-soil-700">{summary}</p>
+                    </article>
+                  ))}
+                </div>
+              </details>
             </div>
           </div>
         </div>

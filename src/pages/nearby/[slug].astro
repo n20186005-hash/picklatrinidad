@@ -1,0 +1,20 @@
+---
+import SubpageLayout from '../../components/SubpageLayout.astro';
+import { nearbyPlaces } from '../../data/nearby';
+import { TOPICS } from '../../data/topics';
+
+export const getStaticPaths = () => nearbyPlaces.map((place) => ({
+  params: { slug: place.topic.slug },
+  props: { place },
+}));
+
+const { place } = Astro.props;
+const { topic, photo, visit } = place;
+const guides = TOPICS.map(({ path, navLabel, slug }) => ({ path, navLabel, slug }));
+---
+<SubpageLayout {topic} {guides} image={photo} {visit}>
+  <figure class="mb-10 overflow-hidden rounded-[2rem] bg-white/60 shadow-[var(--shadow-soft)]">
+    <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} class="mx-auto block h-auto max-h-[36rem] w-full object-contain" />
+    <figcaption class="p-4 text-sm text-soil-700">Photo by <a class="underline underline-offset-2" href={photo.source}>{photo.credit}</a></figcaption>
+  </figure>
+</SubpageLayout>

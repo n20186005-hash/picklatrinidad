@@ -19,7 +19,7 @@ export type TopicSection = {
 };
 
 export type TopicContent = {
-  slug: 'entrance-fee' | 'opening-hours' | 'strawberry-picking';
+  slug: string;
   path: string;
   navLabel: string;
   metaTitle: string;

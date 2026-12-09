@@ -1,0 +1,25 @@
+---
+import type { VisitDetails } from '../data/farm-visit';
+
+
+const { name, address, operator, access, transport, source, mapsUrl, directionsUrl, directionsLabel, reviews } =
+  Astro.props as VisitDetails;
+---
+
+<section class="mb-10 rounded-[2rem] border border-soil-700/15 bg-cream p-5 sm:p-8" aria-labelledby="visit-details-title">
+  <h2 id="visit-details-title" class="font-display text-3xl font-bold text-ink">Plan your visit</h2>
+  <dl class="mt-4 grid gap-5 leading-7 text-soil-700 sm:grid-cols-2">
+    <div><dt class="font-bold text-ink">Location</dt><dd>{address}</dd></div>
+    <div><dt class="font-bold text-ink">Who runs the site</dt><dd>{operator} <a class="underline underline-offset-2" href={source.url}>{source.label} ↗</a></dd></div>
+    <div><dt class="font-bold text-ink">Visitor entrance</dt><dd>{access}</dd></div>
+    <div><dt class="font-bold text-ink">Getting there</dt><dd>{transport}</dd></div>
+  </dl>
+  <div class="mt-5 border-t border-soil-700/15 pt-4 leading-7 text-soil-700">
+    <h3 class="font-display text-2xl font-bold text-ink">Visitor ratings and reviews</h3>
+    {reviews && <p class="mt-1"><strong>{reviews.rating} out of 5</strong> from {reviews.count.toLocaleString('en-PH')} Google Maps reviews, recorded {reviews.date}.</p>}
+    <p class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+      <a class="font-bold text-berry-600 underline underline-offset-2" href={mapsUrl}>See current ratings and reviews for {name} on Google Maps ↗</a>
+      {directionsUrl && <a class="font-bold text-berry-600 underline underline-offset-2" href={directionsUrl}>{directionsLabel ?? 'Open driving directions'} ↗</a>}
+    </p>
+  </div>
+</section>
